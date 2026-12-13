@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.keydock.app"
-    compileSdk = 37
+    compileSdk = 37.1
 
     defaultConfig {
         applicationId = "com.keydock.app"
