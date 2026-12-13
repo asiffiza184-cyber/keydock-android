@@ -50,8 +50,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.keydock.app.api.ApiEndpoint
@@ -292,7 +290,6 @@ fun ApiLabScreen(credentials: List<Credential>, modifier: Modifier = Modifier, o
                 singleLine = false,
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None)
             )
             Surface(color = ExplorerSoft, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, ExplorerLine)) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
