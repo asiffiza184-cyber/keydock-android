@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96">
+  <rect width="420" height="96" rx="18" fill="#080D17"/>
+  <circle cx="48" cy="48" r="31" fill="#203B60"/>
+  <circle cx="42" cy="46" r="12" fill="none" stroke="#8AB8FF" stroke-width="8"/>
+  <path d="M54 43h23v7H54zm14 0h7v15h-7z" fill="#8AB8FF"/>
+  <text x="100" y="57" fill="#EAF0F8" font-size="34" font-weight="700" font-family="Arial, sans-serif" letter-spacing="3">KEYDOCK</text>
+</svg>

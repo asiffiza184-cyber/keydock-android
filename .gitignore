@@ -1,0 +1,31 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+*.iml
+.DS_Store
+
+# Local configuration and sensitive material
+.env
+.env.*
+**/local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*credential-backup*
+*token-export*
+*KEYDOCK-vault*
+
+# Generated Android outputs
+*.apk
+*.aab
+
+# Python validation tooling
+__pycache__/
+*.py[cod]
+
+# Local test outputs
+*.log
+captures/

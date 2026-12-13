@@ -1,0 +1,73 @@
+name: KEYDOCK Android Debug APK
+
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - '**'
+      - '.github/workflows/android-debug-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keydock-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    name: Validate and build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+
+      - name: Validate project sources and release-gate script
+        run: |
+          python3 tools/validate_project.py
+          python3 tools/test_release_gate.py
+
+      - name: Set up Gradle 9.6.0
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Generate Gradle wrapper
+        run: gradle --no-daemon wrapper --gradle-version 9.6.0 --distribution-type bin
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify APK metadata, signature, alignment and checksum
+        run: bash tools/verify_apk.sh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: KEYDOCK-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/BUILD-METADATA.txt
+            app/build/outputs/apk/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
