@@ -21,7 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Database
+import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Terminal
@@ -184,7 +184,7 @@ fun ExplorerScreen(credentials: List<Credential>, modifier: Modifier = Modifier,
             }
             SectionHeading("Select data module", "The catalogue contains read-only endpoints from official API references.")
             OutlinedButton(onClick = { endpointMenu = true }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.Database, null, Modifier.size(17.dp))
+                Icon(Icons.Outlined.Storage, null, Modifier.size(17.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(endpoint?.title ?: "Choose endpoint", modifier = Modifier.weight(1f))
                 Text("⌄", color = ExplorerMuted)
